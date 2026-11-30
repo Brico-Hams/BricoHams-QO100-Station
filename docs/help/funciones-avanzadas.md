@@ -87,6 +87,7 @@ Solo cambian tu pantalla y se guardan en tu navegador:
 - **Zoom:** 1×, 2×, 4×, 8×, 16× alrededor de la frecuencia de recepción.
 - **Promedio** (varias tramas, en potencia lineal) y **retención de picos**.
 - **Paletas:** clásica, grises, fuego, viridis. **Contraste** ajustable.
+- **Estado de los datos:** junto al espectro, una etiqueta indica *waiting* (aún sin datos), *live*, *stale* (más de 2 s sin trama nueva) o *disconnected* (sin conexión). En los dos últimos casos el trazo y la cascada se conservan pero se atenúan y se rotulan, para que datos viejos no parezcan en vivo. Solo recepción; no cambia nada en la radio. Idea inspirada en el SARCNET SDR Modulation Monitor (https://www.sarcnet.org/sdr-monitor.html); no se reutiliza su código.
 
 ## Grabación de audio recibido
 

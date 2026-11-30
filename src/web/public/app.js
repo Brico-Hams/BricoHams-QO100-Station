@@ -66,7 +66,10 @@
   const mic = { stream: null, ctx: null, node: null, seq: 0, opening: false };
   const hooks = { station: [], ready: [], message: [], draw: [], pick: [] };
   const rx = { ctx: null, node: null, gain: null, notch: { enabled: false, auto: false, freq: 1000, width: 50 } };
-  const spec = { count: 0, binHz: 0, data: null, lo: -120, hi: -40, dirty: false };
+  const spec = { count: 0, binHz: 0, data: null, lo: -120, hi: -40, dirty: false, lastAt: null, state: 'waiting' };
+  const SCOPE_LABEL = {
+    waiting: 'Spectrum: waiting for data', live: 'Spectrum: live', stale: 'Spectrum: stale (old data)', disconnected: 'Spectrum: disconnected',
+  };
 
   const isOperator = () => app.me && (app.me.user.role === 'operator' || app.me.user.role === 'owner');
 
@@ -226,6 +229,20 @@
     const c = $('conn');
     c.textContent = on ? 'online' : 'offline';
     c.classList.toggle('on', on);
+    if (!on) spec.lastAt = null;
+    refreshScopeState();
+  }
+
+  // Announce transitions without announcing individual frames.
+  function refreshScopeState() {
+    const connected = !!app.ws && app.ws.readyState === WebSocket.OPEN;
+    const next = BHScope.spectrumFreshness(spec.lastAt, performance.now(), connected);
+    if (next === spec.state) return;
+    spec.state = next;
+    const el = $('scope-state');
+    el.textContent = SCOPE_LABEL[next];
+    el.dataset.state = next;
+    el.closest('.scope').dataset.state = next;
   }
 
   function onMessage(msg) {
@@ -511,14 +528,17 @@
     return scopeColors;
   }
 
-  function onSpectrum(view, buf) {
+  function onSpectrum(frame, buf) {
     if (buf.byteLength < 18) return;
-    const count = view.getUint16(16, true);
-    if (count === 0 || buf.byteLength !== 18 + count) return;
-    spec.binHz = view.getFloat32(12, true);
+    const count = frame.getUint16(16, true);
+    const binHz = frame.getFloat32(12, true);
+    if (count === 0 || buf.byteLength !== 18 + count || !Number.isFinite(binHz) || binHz <= 0) return;
+    spec.binHz = binHz;
     spec.count = count;
     spec.data = new Uint8Array(buf.slice(18));
     spec.raw = spec.data;
+    spec.lastAt = performance.now();
+    refreshScopeState();
     if (view.avgFrames > 1) spec.data = dsp.avg.push(spec.data);
     spec.peakData = view.peak ? dsp.peak.push(spec.raw) : null;
     // Adaptive display range: floor from the median, ceiling from the peak, smoothed so it does not flicker.
@@ -1080,6 +1100,7 @@
     showApp();
     for (const fn of hooks.ready) fn();
     setInterval(refreshStatus, 3000);
+    setInterval(refreshScopeState, 500);
   }
 
   // Narrow bridge for features.js (loaded after this script). It exposes no PTT or microphone function on purpose.

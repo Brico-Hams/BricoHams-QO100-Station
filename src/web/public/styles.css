@@ -152,6 +152,10 @@ nav { display: flex; gap: 6px; flex: 1; }
   color: var(--muted);
 }
 .pill.on { color: var(--ok); border-color: var(--ok); }
+#scope-state[data-state="live"] { color: var(--ok); border-color: var(--ok); }
+#scope-state[data-state="stale"], #scope-state[data-state="disconnected"] { color: var(--warn); border-color: var(--warn); font-weight: 600; }
+/* Old data stays visible but cannot pass for live. */
+.scope[data-state="stale"] canvas, .scope[data-state="disconnected"] canvas { opacity: 0.5; filter: grayscale(1); }
 
 button, .btn, .tab {
   font: inherit;

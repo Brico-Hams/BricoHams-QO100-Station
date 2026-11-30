@@ -81,7 +81,7 @@
         </div>
       </div>
 
-      <div class="card scope">
+      <div class="card scope" data-state="waiting">
         <canvas id="spectrum" class="spectrum" width="1024" height="220" tabindex="0"
           role="slider" aria-label="Spectrum. Click to tune; arrow keys tune by one step, Shift for ten steps"
           aria-valuemin="10489500000" aria-valuemax="10490000000" aria-valuenow="10489700000"></canvas>
@@ -92,6 +92,7 @@
             <input id="volume" type="range" min="0" max="100" value="80" aria-label="Receive volume">
           </label>
           <span id="step-info" class="hint"></span>
+          <span id="scope-state" class="pill" role="status" aria-live="polite" aria-atomic="true" data-state="waiting">Spectrum: waiting</span>
         </div>
       </div>
 

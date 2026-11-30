@@ -424,6 +424,19 @@ test('scope-math: contrast, palettes, linear averaging, peak hold and zoom windo
   assert.equal(S.fullToWindow({ start: 0.5, end: 1 }, 0.75), 0.5);
 });
 
+test('scope-math: spectrum freshness follows the age of the last frame, with connection and clock edge cases', () => {
+  const { BHScope: S } = loadScript('scope-math.js');
+  const ms = S.STALE_AFTER_MS;
+  assert.equal(S.spectrumFreshness(null, 5000, true), 'waiting');
+  assert.equal(S.spectrumFreshness(null, 5000, false), 'disconnected');
+  assert.equal(S.spectrumFreshness(1000, 1000, true), 'live');
+  assert.equal(S.spectrumFreshness(1000, 1000 + ms, true), 'live', 'exactly at the limit is still live');
+  assert.equal(S.spectrumFreshness(1000, 1000 + ms + 1, true), 'stale');
+  assert.equal(S.spectrumFreshness(1000, 1000 + ms + 1, false), 'disconnected', 'a closed socket wins over age');
+  assert.equal(S.spectrumFreshness(1000, 500, true), 'live', 'a backwards clock is not old data');
+  assert.equal(S.spectrumFreshness(1000, 1600, true, 500), 'stale', 'custom threshold');
+});
+
 test('shortcuts: Space is bound to PTT only and no other shortcut can arm or key the transmitter', () => {
   const { BHShortcuts: K } = loadScript('shortcuts.js');
   const keys = K.SHORTCUTS.map((s) => s.key);

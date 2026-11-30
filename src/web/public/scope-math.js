@@ -102,7 +102,25 @@
   /** @param {{start: number, end: number}} win @param {number} f Fraction of the full span. @returns {number} Fraction inside the window (may be outside 0..1). */
   const fullToWindow = (win, f) => (f - win.start) / (win.end - win.start);
 
+  const STALE_AFTER_MS = 2000; // a frame older than this is no longer shown as live
+
+  /**
+   * Freshness of the spectrum data, from the age of the last accepted frame on a monotonic local clock.
+   * @param {number|null} lastAt Monotonic time (ms) of the last accepted frame, or null if none yet.
+   * @param {number} now Monotonic time (ms).
+   * @param {boolean} connected Whether the control socket is open.
+   * @param {number} [staleMs] Age above which data is stale (an age equal to it is still live).
+   * @returns {'waiting'|'live'|'stale'|'disconnected'}
+   */
+  function spectrumFreshness(lastAt, now, connected, staleMs = STALE_AFTER_MS) {
+    if (!connected) return 'disconnected';
+    if (lastAt === null || lastAt === undefined) return 'waiting';
+    // A clock that moved backwards is treated as age 0 rather than as old data.
+    return Math.max(0, now - lastAt) > staleMs ? 'stale' : 'live';
+  }
+
   globalThis.BHScope = Object.freeze({
-    ZOOM_LEVELS, PALETTES, applyContrast, buildLut, createAverager, createPeakHold, zoomWindow, windowToFull, fullToWindow,
+    ZOOM_LEVELS, PALETTES, STALE_AFTER_MS, applyContrast, buildLut, createAverager, createPeakHold, zoomWindow, windowToFull, fullToWindow,
+    spectrumFreshness,
   });
 })();
