@@ -57,7 +57,7 @@ class Svg:
                 lx = (pts[0][0] + pts[-1][0]) / 2
             if ly is None:
                 ly = (pts[0][1] + pts[-1][1]) / 2 - 8
-            self.text(lx, ly, label, 12, ORANGE, bold=True, anchor="middle")
+            self.text(lx, ly, label, 11, ORANGE, bold=True, anchor="middle")
 
     def note(self, x, y, s, size=12, color=GREY):
         self.text(x, y, s, size, color)
@@ -82,7 +82,7 @@ class Svg:
             f.write(svg)
 
 
-def chain(s, y, items, labels, bw=170, bh=84, x0=30):
+def chain(s, y, items, labels, bw=150, bh=84, x0=30):
     """Fila horizontal de cajas; items = [(lineas, donde)], labels = etiqueta de cada enlace."""
     n = len(items)
     gap = (W - 2 * x0 - n * bw) / (n - 1)
@@ -108,14 +108,14 @@ def cfg_a():
         (["ADALM-Pluto", "TX 2,4 GHz directo", "≈ +7 dBm · LO ±25 ppm"], "shack"),
         (["PA 2,4 GHz", "EDUP modificado", "≈ 2,5 W (34 dBm)"], "dish"),
         (["Hélice / feed", "RHCP", "18,8 dBi (hélice 4 v.)"], "dish"),
-    ], ["USB", "2,4 GHz", "2,4 GHz"], bw=190)
+    ], ["USB", "2,4 GHz", "2,4 GHz"], bw=170)
     s.text(30, 262, "RX · bajada 10489,550–10489,800 MHz, NB vertical", 14, NAVY, bold=True)
     chain(s, 276, [
         (["LNB 10 GHz", "LO 9750 MHz", "Bullseye / Octagon"], "dish"),
         (["Bias-T", "12–14 V (V)", "16–18 V (H)"], "shack"),
         (["SDR RX", "RTL-SDR / Airspy", "FI 739,55–739,80 MHz"], "shack"),
         (["PC", "SDRconsole", "monitorizar propio enlace"], "shack"),
-    ], ["10489,55 MHz", "FI 739,55 MHz", "USB"], bw=190)
+    ], ["10489,55 MHz", "FI 739,55 MHz", "USB"], bw=170)
     s.note(30, 410, "Alimentación: PA y DC-DC según módulo (p. ej. carriles 28 / 12 / 5 V), conmutador general y PTT/relé hacia el PA.")
     s.note(30, 430, "Sin up-converter: el Pluto sintetiza 2,4 GHz; su LO ±25 ppm exige corrección en software o referencia externa.")
     s.legend()
@@ -125,14 +125,14 @@ def cfg_a():
 def cfg_b():
     s = Svg("Config. B · Transceptor VHF/UHF + up-converter + PA",
             "Cadena TX con transceptor en 432 MHz, up-converter con referencia GPSDO, PA y hélice; cadena RX con LNB, bias-T y SDR.",
-            "Estación de referencia EA5EN")
+            "Basado en el curso QO-100 de EA5EN")
     s.text(30, 92, "TX · 432,250 MHz → 2400,250 MHz (SSB/CW)", 14, NAVY, bold=True)
     xs = chain(s, 106, [
         (["Transceptor", "IC-705", "432,250 / 144,500 MHz"], "shack"),
         (["Up-converter", "DXPatrol 432→2400", "salida ≈ 150 mW"], "shack"),
         (["PA 2,4 GHz", "DXPatrol 5/12 W", "12 V"], "dish"),
         (["Hélice EA5LU", "4 vueltas · 18,8 dBi", "RHCP en el foco"], "dish"),
-    ], ["IF VHF/UHF", "2,4 GHz", "2,4 GHz"], bw=190)
+    ], ["IF VHF/UHF", "2,4 GHz", "2,4 GHz"], bw=170)
     s.box(round(xs[1]), 214, 190, 56, ["GPSDO 10 MHz", "referencia"], "shack")
     s.arrow([(round(xs[1] + 95), 214), (round(xs[1] + 95), 190)], "10 MHz", xs[1] + 140, 206)
     s.text(30, 300, "RX · 10489,550 MHz → FI 739,550 MHz", 14, NAVY, bold=True)
@@ -141,7 +141,7 @@ def cfg_b():
         (["Bias-T", "12 V al LNB"], "shack"),
         (["SDR / Down RX", "144/432 + ref. 25 MHz", "opcional"], "shack"),
         (["PC", "SDRconsole", "balizas CW/BPSK"], "shack"),
-    ], ["10489,55 MHz", "FI 739,55 MHz", "USB / audio"], bw=190)
+    ], ["10489,55 MHz", "FI 739,55 MHz", "USB / audio"], bw=170)
     s.note(30, 440, "Variantes: HiDes BU-500 (500 mW), SG-Labs (2,5 W), Kuhne (0,5 W→20 W), DXPatrol MK2/MK4.")
     s.legend()
     s.save("config-b-upconverter.svg")
@@ -183,7 +183,7 @@ def cfg_d():
         (["Bias-T", "12 V → V", "18 V → H"], "shack"),
         (["SDR RX", "RTL-SDR / Airspy", "SDRplay"], "shack"),
         (["PC", "SDRconsole / SDR#", "AO40Rcv telemetría"], "shack"),
-    ], ["10489,55 MHz", "FI 739,55 MHz", "FI", "USB"], bw=150)
+    ], ["10489,55 MHz", "739,55 MHz", "FI", "USB"], bw=130)
     s.note(30, 290, "NB: 10489,550–10489,800 MHz → FI 739,550–739,800 MHz (polarización vertical).")
     s.note(30, 312, "WB: polarización horizontal (alimentar el LNB con 16–18 V).")
     s.note(30, 334, "Cable corto y de baja pérdida (Aircell 7 o mejor); conectores F/SMA/N. Sin transmisión: no requiere indicativo.")
@@ -199,7 +199,7 @@ def armario():
     s.text(40, 98, "Caja estanca (IP65 o superior) con prensaestopas", 13, ORANGE, bold=True)
     s.box(40, 116, 130, 64, ["Interruptor", "general"], "dish")
     s.box(200, 116, 140, 64, ["Fuente", "12 V (+ DC-DC)"], "dish")
-    s.box(370, 116, 150, 64, ["Inyector LNB", "bias-T 13 / 18 V"], "dish")
+    s.box(370, 116, 150, 64, ["Inyector LNB", "bias-T 12-14 / 16-18 V"], "dish")
     s.box(550, 116, 130, 64, ["Relés / PTT", "secuenciador"], "dish")
     s.box(710, 116, 120, 64, ["GPSDO", "10 MHz"], "dish")
     for a, b in [(170, 200), (340, 370), (520, 550), (680, 710)]:

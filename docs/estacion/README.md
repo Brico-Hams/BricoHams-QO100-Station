@@ -95,6 +95,43 @@ Variables: **azimut, elevación y offset de polarización** (más el LO del LNB)
 
 > **Posición orbital:** AMSAT-DL da **25,9° E**; el curso dice **25,8° E**. La diferencia (0,1°) es despreciable para una parábola pequeña, pero usa 25,9° al calcular y deja que la baliza decida el ajuste fino.
 
+### 7.1 Apuntado de referencia
+
+**Método de cálculo.**
+- El observador se coloca sobre el elipsoide WGS84 y el satélite en el plano ecuatorial, a 42 164 172 m del centro de la Tierra. Con eso se calcula el vector de visión.
+- El **azimut** es verdadero, no magnético. Para usar la brújula, corrige la declinación magnética local.
+- El **offset de polarización** (*skew*) es el ángulo entre la vertical local y el eje de la Tierra, los dos vistos sobre el plano perpendicular a la línea de visión.
+  - Signo **negativo**: gira el LNB en sentido **antihorario visto desde detrás de la parábola**, mirando al satélite.
+  - Es el mismo convenio que usa el apuntador de BATC.
+- RadiCodex hace este cálculo de forma nativa, sin conexión, igual que Satlex.
+
+**Contraste con BATC.** Estación de referencia en IM98IB (38,0823° N, 1,2536° W). Apuntador de BATC/AMSAT-UK (<https://eshail.batc.org.uk/point/>, con TLE 2026.340) frente al cálculo BricoHams con QO-100 a 25,9° E:
+
+| Valor | BATC | BricoHams | Diferencia |
+|---|---|---|---|
+| Azimut verdadero | 140,3° | 140,2° | 0,1° |
+| Azimut magnético | 139,1° | — (sin modelo de declinación) | — |
+| Elevación | 37,6° | 37,6° | 0,0° |
+| Offset de polarización | −30,1° | −30,4° | 0,3° |
+
+La diferencia de 0,3° en el offset se debe a que BATC usa la órbita real del día y nosotros la posición nominal. Es menor que el ajuste fino que se hace con la baliza.
+
+**Otras posiciones calculadas** (QO-100 a 25,9° E):
+
+| Lugar | Azimut | Elevación | Offset |
+|---|---|---|---|
+| Madrid | 138,8° | 34,3° | −30,3° |
+| Valencia | 142,1° | 36,9° | −28,5° |
+| Tenerife | 117,7° | 33,4° | −51,3° |
+| Londres | 148,0° | 26,2° | −19,4° |
+
+**Procedimiento de ajuste.**
+1. Fija la elevación y el azimut calculados.
+2. Gira el LNB el offset calculado; ese es el **valor de partida**.
+3. Afina el giro buscando la **máxima S/N de la baliza** de 10489,550 MHz, como indica el curso.
+
+En España salen unos 30°, igual que en el curso.
+
 ## 8. Alimentación del LNB (bias-T)
 
 | Polarización | Tensión (curso) |
