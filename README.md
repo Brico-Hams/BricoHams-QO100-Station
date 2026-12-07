@@ -99,6 +99,7 @@ Desktop shell: `npm run desktop`. Developer guide: [docs/DEVELOPER.md](docs/DEVE
 | Users (Spanish) | [docs/help/index.md](docs/help/index.md) |
 | SDR manual for radio amateurs (Spanish) | [docs/manual/es/README.md](docs/manual/es/README.md) |
 | Build your own station (Spanish) | [docs/help/construir-tu-estacion.md](docs/help/construir-tu-estacion.md), [hardware/](hardware/README.md) |
+| QO-100 station configurations and equipment (Spanish) | [docs/estacion/README.md](docs/estacion/README.md), [configuraciones](docs/estacion/configuraciones.md), [equipos](docs/estacion/equipos.md) |
 | Testers (Spanish) | [docs/help/comprobar-sin-hardware.md](docs/help/comprobar-sin-hardware.md), [docs/testing/CHECKLIST.md](docs/testing/CHECKLIST.md), [sim-report.md](docs/testing/sim-report.md), [REPORT-TEMPLATE.md](docs/testing/REPORT-TEMPLATE.md) |
 | Contributors | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [neural diagram](docs/architecture/README.md), [docs/DEVELOPER.md](docs/DEVELOPER.md), [docs/adr/](docs/adr/README.md), [references](docs/references/README.md), [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Security | [SECURITY.md](SECURITY.md) |
