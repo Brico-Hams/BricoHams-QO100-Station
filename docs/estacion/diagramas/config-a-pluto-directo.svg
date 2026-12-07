@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" role="img" aria-labelledby="t d">
+<title id="t">Config. A · Pluto SDR 2,4 GHz directo + PA</title>
+<desc id="d">Cadena TX con ADALM-Pluto a 2,4 GHz más amplificador y cadena RX con LNB, bias-T y SDR de recepción.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#12263f"/></marker></defs>
+<rect x="0" y="0" width="1000" height="560" fill="#ffffff"/>
+<rect x="0" y="0" width="1000" height="56" fill="#12263f"/>
+<text x="24" y="36" font-size="22" fill="#ffffff" text-anchor="start" font-weight="bold" font-family="Arial, sans-serif">Config. A · Pluto SDR 2,4 GHz directo + PA</text>
+<text x="976" y="36" font-size="13" fill="#e8871e" text-anchor="end" font-family="Arial, sans-serif">QO-100 · TX 2,4 GHz / RX 10 GHz</text>
+<text x="976" y="546" font-size="13" text-anchor="end" fill="#5b6b7b" font-family="Arial, sans-serif"><tspan fill="#e8871e" font-weight="bold">BricoHams</tspan> · bricohams.org</text>
+<text x="30" y="92" font-size="14" fill="#12263f" text-anchor="start" font-weight="bold" font-family="Arial, sans-serif">TX · subida 2400,050–2400,300 MHz (NB), polarización RHCP</text>
+<rect x="30" y="106" width="170" height="84" rx="6" fill="#ffffff" stroke="#12263f" stroke-width="2"/>
+<text x="115.0" y="134.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">PC</text>
+<text x="115.0" y="152.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">SDR software</text>
+<text x="115.0" y="170.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">SSB/CW/DATV</text>
+<rect x="287" y="106" width="170" height="84" rx="6" fill="#ffffff" stroke="#12263f" stroke-width="2"/>
+<text x="372.0" y="134.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">ADALM-Pluto</text>
+<text x="372.0" y="152.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">TX 2,4 GHz directo</text>
+<text x="372.0" y="170.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">≈ +7 dBm · LO ±25 ppm</text>
+<rect x="543" y="106" width="170" height="84" rx="6" fill="#ffffff" stroke="#e8871e" stroke-width="2"/>
+<text x="628.0" y="134.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">PA 2,4 GHz</text>
+<text x="628.0" y="152.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">EDUP modificado</text>
+<text x="628.0" y="170.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">≈ 2,5 W (34 dBm)</text>
+<rect x="800" y="106" width="170" height="84" rx="6" fill="#ffffff" stroke="#e8871e" stroke-width="2"/>
+<text x="885.0" y="134.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">Hélice / feed</text>
+<text x="885.0" y="152.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">RHCP</text>
+<text x="885.0" y="170.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">18,8 dBi (hélice 4 v.)</text>
+<path d="M 200 148 L 287 148" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="243.33333333333334" y="140" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">USB</text>
+<path d="M 457 148 L 543 148" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="500.0" y="140" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">2,4 GHz</text>
+<path d="M 713 148 L 800 148" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="756.6666666666667" y="140" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">2,4 GHz</text>
+<text x="30" y="262" font-size="14" fill="#12263f" text-anchor="start" font-weight="bold" font-family="Arial, sans-serif">RX · bajada 10489,550–10489,800 MHz, NB vertical</text>
+<rect x="30" y="276" width="170" height="84" rx="6" fill="#ffffff" stroke="#e8871e" stroke-width="2"/>
+<text x="115.0" y="304.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">LNB 10 GHz</text>
+<text x="115.0" y="322.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">LO 9750 MHz</text>
+<text x="115.0" y="340.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">Bullseye / Octagon</text>
+<rect x="287" y="276" width="170" height="84" rx="6" fill="#ffffff" stroke="#12263f" stroke-width="2"/>
+<text x="372.0" y="304.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">Bias-T</text>
+<text x="372.0" y="322.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">12–14 V (V)</text>
+<text x="372.0" y="340.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">16–18 V (H)</text>
+<rect x="543" y="276" width="170" height="84" rx="6" fill="#ffffff" stroke="#12263f" stroke-width="2"/>
+<text x="628.0" y="304.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">SDR RX</text>
+<text x="628.0" y="322.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">RTL-SDR / Airspy</text>
+<text x="628.0" y="340.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">FI 739,55–739,80 MHz</text>
+<rect x="800" y="276" width="170" height="84" rx="6" fill="#ffffff" stroke="#12263f" stroke-width="2"/>
+<text x="885.0" y="304.0" font-size="14" fill="#12263f" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">PC</text>
+<text x="885.0" y="322.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">SDRconsole</text>
+<text x="885.0" y="340.0" font-size="12" fill="#5b6b7b" text-anchor="middle" font-family="Arial, sans-serif">monitorizar propio enlace</text>
+<path d="M 200 318 L 287 318" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="243.33333333333334" y="310" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">10489,55 MHz</text>
+<path d="M 457 318 L 543 318" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="500.0" y="310" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">FI 739,55 MHz</text>
+<path d="M 713 318 L 800 318" fill="none" stroke="#12263f" stroke-width="2" marker-end="url(#ah)"/>
+<text x="756.6666666666667" y="310" font-size="11" fill="#e8871e" text-anchor="middle" font-weight="bold" font-family="Arial, sans-serif">USB</text>
+<text x="30" y="410" font-size="12" fill="#5b6b7b" text-anchor="start" font-family="Arial, sans-serif">Alimentación: PA y DC-DC según módulo (p. ej. carriles 28 / 12 / 5 V), conmutador general y PTT/relé hacia el PA.</text>
+<text x="30" y="430" font-size="12" fill="#5b6b7b" text-anchor="start" font-family="Arial, sans-serif">Sin up-converter: el Pluto sintetiza 2,4 GHz; su LO ±25 ppm exige corrección en software o referencia externa.</text>
+<rect x="24" y="508" width="18" height="12" fill="#fff" stroke="#e8871e" stroke-width="2"/>
+<text x="48" y="518" font-size="12" fill="#5b6b7b" text-anchor="start" font-family="Arial, sans-serif">En la parábola / exterior</text>
+<rect x="230" y="508" width="18" height="12" fill="#fff" stroke="#12263f" stroke-width="2"/>
+<text x="254" y="518" font-size="12" fill="#5b6b7b" text-anchor="start" font-family="Arial, sans-serif">En el shack / interior</text>
+</svg>
